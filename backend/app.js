@@ -2,6 +2,8 @@ const express = require('express');
 
 const app = express();
 
+app.use(express.json());
+
 app.use((req, res, next) => {
    res.setHeader('Access-Control-Allow-Origin', '*');
    res.setHeader('Access-Control-Allow-Headers', 'Origin, X-Requested-With, Content, Accept, Content-Type, Authorization');
@@ -48,5 +50,11 @@ app.get('/api/books', (req, res) => {
    res.json(books);
 });
 
+app.post('/api/books', (req, res, next) => {
+   console.log(req.body);
+   res.status(201).json({
+    message: 'Livre créé !'
+  });
+});
 
 module.exports = app;
